@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Roles Matching Game</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #f4f4f4;
+  }
+  h1, h2 {
+    text-align: center;
+    color: #333;
+  }
+  input[type="text"] {
+    display: block;
+    margin: 10px auto 20px;
+    padding: 10px;
+    width: 80%;
+    max-width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  .roles, .tasks {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  .role {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  select {
+    margin-top: 10px;
+    padding: 8px;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  button {
+    background: #ff7b00;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: block;
+    margin: auto;
+    font-size: 16px;
+  }
+  button:hover {
+    background: #e56f00;
+  }
+  #result {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>Cybersecurity Roles Matching Game</h1>
+<h2>Match each role to its correct task</h2>
+
+<input type="text" id="playerName" placeholder="Enter your name">
+
+<div class="roles">
+  <div class="role">
+    <strong>Security Analyst</strong><br>
+    Monitors an organization’s systems and networks for suspicious activity. Investigates alerts, analyzes logs, and works to stop security incidents.
+    <select>
+      <option value="">-- Select Task --</option>
+      <option value="1">Checking for signs of hacking or malware in company computers.</option>
+      <option value="2">Configuring a firewall to block suspicious traffic.</option>
+      <option value="3">Testing if a company’s website can be hacked using known security flaws.</option>
+      <option value="4">Creating an intrusion detection system to warn about hacking attempts.</option>
+    </select>
+  </div>
+
+  <div class="role">
+    <strong>Network Security Administrator</strong><br>
+    Protects the organization’s computer networks by setting up firewalls, managing VPNs, and controlling who can access what.
+    <select>
+      <option value="">-- Select Task --</option>
+      <option value="1">Checking for signs of hacking or malware in company computers.</option>
+      <option value="2">Configuring a firewall to block suspicious traffic.</option>
+      <option value="3">Testing if a company’s website can be hacked using known security flaws.</option>
+      <option value="4">Creating an intrusion detection system to warn about hacking attempts.</option>
+    </select>
+  </div>
+
+  <div class="role">
+    <strong>Penetration Tester (Ethical Hacker)</strong><br>
+    Simulates cyberattacks to find weaknesses before real hackers do.
+    <select>
+      <option value="">-- Select Task --</option>
+      <option value="1">Checking for signs of hacking or malware in company computers.</option>
+      <option value="2">Configuring a firewall to block suspicious traffic.</option>
+      <option value="3">Testing if a company’s website can be hacked using known security flaws.</option>
+      <option value="4">Creating an intrusion detection system to warn about hacking attempts.</option>
+    </select>
+  </div>
+
+  <div class="role">
+    <strong>Cybersecurity Engineer</strong><br>
+    Designs and builds secure systems, software, and networks to prevent cyberattacks.
+    <select>
+      <option value="">-- Select Task --</option>
+      <option value="1">Checking for signs of hacking or malware in company computers.</option>
+      <option value="2">Configuring a firewall to block suspicious traffic.</option>
+      <option value="3">Testing if a company’s website can be hacked using known security flaws.</option>
+      <option value="4">Creating an intrusion detection system to warn about hacking attempts.</option>
+    </select>
+  </div>
+</div>
+
+<button onclick="checkAnswers()">Submit</button>
+
+<div id="result"></div>
+
+<script>
+function checkAnswers() {
+  const correctAnswers = ["1", "2", "3", "4"];
+  const selects = document.querySelectorAll("select");
+  let score = 0;
+
+  selects.forEach((select, index) => {
+    if (select.value === correctAnswers[index]) {
+      score++;
+    }
+  });
+
+  const name = document.getElementById("playerName").value || "Player";
+  document.getElementById("result").textContent = `${name}, your score is ${score} / ${correctAnswers.length}`;
+}
+</script>
+
+</body>
+</html>
