@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Game</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .score-box {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0d6efd;
+        }
+        .strength {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container text-center">
+    <h1 class="mb-4">Girls Tech Bootcamp Cybersecurity Classes</h1>
+    <h3 class="text-primary mb-4">By Mr. Usman Cyber</h3>
+
+    <div class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label for="playerName" class="form-label">Enter Your Name:</label>
+            <input type="text" id="playerName" class="form-control" placeholder="Your name">
+        </div>
+
+        <div class="mb-3">
+            <label for="passwordInput" class="form-label">Enter a Password:</label>
+            <input type="password" id="passwordInput" class="form-control" placeholder="Type password here">
+        </div>
+
+        <p>Password Strength: <span id="strengthText" class="strength text-muted">None</span></p>
+        <p class="score-box">Score: <span id="score">0</span></p>
+
+        <button id="submitBtn" class="btn btn-success">Submit Password</button>
+    </div>
+
+    <div class="mt-4">
+        <h4>Leaderboard</h4>
+        <ul id="leaderboard" class="list-group"></ul>
+    </div>
+</div>
+
+<script>
+    let score = 0;
+    let leaderboard = [];
+
+    const passwordInput = document.getElementById("passwordInput");
+    const strengthText = document.getElementById("strengthText");
+    const scoreDisplay = document.getElementById("score");
+    const submitBtn = document.getElementById("submitBtn");
+    const leaderboardList = document.getElementById("leaderboard");
+
+    function checkStrength(password) {
+        let strength = 0;
+        if (password.length >= 8) strength++;
+        if (/[A-Z]/.test(password)) strength++;
+        if (/[0-9]/.test(password)) strength++;
+        if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+        if (strength <= 1) return "Weak";
+        else if (strength === 2) return "Medium";
+        else return "Strong";
+    }
+
+    passwordInput.addEventListener("input", () => {
+        let strength = checkStrength(passwordInput.value);
+        strengthText.textContent = strength;
+
+        if (strength === "Weak") {
+            strengthText.className = "strength text-danger";
+        } else if (strength === "Medium") {
+            strengthText.className = "strength text-warning";
+        } else {
+            strengthText.className = "strength text-success";
+        }
+    });
+
+    submitBtn.addEventListener("click", () => {
+        const name = document.getElementById("playerName").value.trim();
+        const password = passwordInput.value.trim();
+        if (!name || !password) {
+            alert("Please enter your name and password!");
+            return;
+        }
+
+        let strength = checkStrength(password);
+        if (strength === "Strong") {
+            score += 10;
+        } else if (strength === "Medium") {
+            score += 5;
+        } else {
+            score += 1;
+        }
+
+        scoreDisplay.textContent = score;
+
+        leaderboard.push({ name, score });
+        leaderboard.sort((a, b) => b.score - a.score);
+
+        leaderboardList.innerHTML = "";
+        leaderboard.forEach(player => {
+            let li = document.createElement("li");
+            li.className = "list-group-item";
+            li.textContent = `${player.name} - ${player.score} points`;
+            leaderboardList.appendChild(li);
+        });
+
+        passwordInput.value = "";
+    });
+</script>
+
+</body>
+</html>
